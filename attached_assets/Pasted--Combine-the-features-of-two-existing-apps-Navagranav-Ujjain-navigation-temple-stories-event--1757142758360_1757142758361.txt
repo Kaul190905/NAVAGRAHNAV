@@ -1,0 +1,82 @@
+"Combine the features of two existing apps — Navagranav (Ujjain navigation + temple stories + event tracker) and AR Simulator (augmented reality experiences) — into a single, seamless mobile application. The new app should be modern, cultural, and intelligent, serving as a digital pilgrimage companion for visitors in Ujjain.
+
+Core Features to Integrate & Improve
+1. Authentication & Profiles
+
+Secure Google account login.
+
+User profile with saved routes, favorite temples, and event reminders.
+
+2. Advanced Navigation System
+
+Real-time temple navigation with Google Maps–like precision.
+
+Crowd avoidance AI with predictive congestion analysis.
+
+Multi-modal travel support (walking, cycle-rickshaw, shuttles).
+
+Offline maps and low-data mode for pilgrims with weak networks.
+
+3. Augmented Reality (AR) Integration
+
+Use AR Simulator’s core to enable:
+
+AR-guided walking navigation to temples.
+
+360° AR previews of temple entrances & shrines.
+
+AR overlays highlighting restrooms, food stalls, first aid, etc.
+
+Smooth AR rendering on mid-range phones with battery optimization.
+
+4. Historical & Spiritual Content
+
+“Historical Stories” expanded with:
+
+Narration in Hindi, Marathi, English + dialects.
+
+Audio, video, and podcast storytelling.
+
+Mythological timelines with AR scene re-creations.
+
+Daily devotional content (aarti timings, chants, mantras, live streams).
+
+5. Event Ecosystem
+
+Categorized event listings: Upcoming, Ongoing, Ended.
+
+Smart notifications for rituals or cultural programs.
+
+Event ticket booking/reservations for special occasions.
+
+Social sharing of attended events with digital AR souvenirs.
+
+6. Community & Gamification
+
+Live crowd-sourced updates (users reporting congestion).
+
+Pilgrim networking to connect with fellow travelers.
+
+Badges & rewards for temple visits and event participation.
+
+Leaderboards for temple exploration milestones.
+
+7. Settings & Personalization
+
+Language preferences + accessibility (elder-friendly UI, voice assistant).
+
+AR customization (toggle overlays, adjust brightness, AR/VR mode).
+
+Privacy & data controls for location/crowd reports.
+
+Dark/Light/Spiritual themes with temple-inspired design.
+
+🎨 Design Direction
+
+Blend of spiritual motifs + modern AR UI.
+
+Warm cultural tones (saffron, gold, white) with clean navigation elements.
+
+Smooth transitions between map view ↔ AR view ↔ story view.
+
+"The unified app should not just merge features but elevate the user experience, becoming an all-in-one platform for navigation, AR exploration, historical learning, event participation, and spiritual community engagement during the Ujjain pilgrimage."
