@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Navagranav AR - Digital Pilgrimage Companion</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://kit.fontawesome.com/your-fontawesome-kit.js" crossorigin="anonymous"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600&display=swap" rel="stylesheet">
+    <script>
+    tailwind.config = {
+        theme: {
+            extend: {
+                borderRadius: {
+                    lg: "var(--radius)",
+                    md: "calc(var(--radius) - 2px)",
+                    sm: "calc(var(--radius) - 4px)",
+                },
+                colors: {
+                    background: "var(--background)",
+                    foreground: "var(--foreground)",
+                    card: {
+                        DEFAULT: "var(--card)",
+                        foreground: "var(--card-foreground)",
+                    },
+                    primary: {
+                        DEFAULT: "var(--primary)",
+                        foreground: "var(--primary-foreground)",
+                    },
+                    secondary: {
+                        DEFAULT: "var(--secondary)",
+                        foreground: "var(--secondary-foreground)",
+                    },
+                    muted: {
+                        DEFAULT: "var(--muted)",
+                        foreground: "var(--muted-foreground)",
+                    },
+                    accent: {
+                        DEFAULT: "var(--accent)",
+                        foreground: "var(--accent-foreground)",
+                    },
+                    border: "var(--border)",
+                    input: "var(--input)",
+                    ring: "var(--ring)",
+                },
+                fontFamily: {
+                    sans: ["Inter", "var(--font-sans)"],
+                    devanagari: ["Noto Sans Devanagari", "sans-serif"],
+                }
+            },
+        }
+    };
+    </script>
+    <style>
+        :root {
+            --radius: 12px;
+            --background: hsl(33 50% 97%);
+            --foreground: hsl(20 20% 15%);
+            --card: hsl(0 0% 100%);
+            --card-foreground: hsl(20 20% 15%);
+            --primary: hsl(33 100% 60%);
+            --primary-foreground: hsl(0 0% 100%);
+            --secondary: hsl(45 100% 50%);
+            --secondary-foreground: hsl(20 20% 15%);
+            --muted: hsl(33 30% 95%);
+            --muted-foreground: hsl(20 10% 50%);
+            --accent: hsl(14 100% 45%);
+            --accent-foreground: hsl(0 0% 100%);
+            --border: hsl(33 20% 90%);
+            --input: hsl(33 20% 95%);
+            --ring: hsl(33 100% 60%);
+        }
+        
+        .spiritual-gradient {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+        }
+        
+        .temple-shadow {
+            box-shadow: 0 4px 20px rgba(255, 153, 51, 0.15);
+        }
+        
+        .ar-overlay {
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.9);
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+        }
+        
+        .floating {
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        .mobile-container {
+            max-width: 390px;
+            margin: 0 auto;
+            min-height: 100vh;
+            box-shadow: 0 0 30px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body class="bg-background font-sans">
+    <div class="mobile-container bg-background">
+        <!-- @COMPONENT: AuthScreen [initial login screen] -->
+        <div id="authScreen" class="min-h-screen flex flex-col relative overflow-hidden">
+            <!-- Background with spiritual pattern -->
+            <!-- A golden temple with intricate architecture during sunrise -->
+            <div class="absolute inset-0 z-0">
+                <img src="https://pixabay.com/get/gaa3042a06a0f97e6abaeeb5752fbcfbfb9481d5e882c2814068a5d441243ae8931b3ba495d4b4047189c31c94e1b5cdd4ab0e2354e0426a14f36d863b0ef75f4_1280.jpg" alt="Golden temple at sunrise" class="w-full h-full object-cover" />
+                <div class="absolute inset-0 bg-gradient-to-b from-primary/40 via-secondary/30 to-background/95"></div>
+            </div>
+            
+            <div class="relative z-10 flex-1 flex flex-col justify-between p-6">
+                <!-- Logo and Title -->
+                <div class="flex-1 flex flex-col justify-center items-center text-center">
+                    <div class="floating mb-8">
+                        <div class="w-24 h-24 bg-primary rounded-full flex items-center justify-center temple-shadow mb-6">
+                            <i class="fas fa-gopuram text-4xl text-primary-foreground"></i>
+                        </div>
+                    </div>
+                    
+                    <h1 class="text-4xl font-bold text-foreground mb-2">Navagranav AR</h1>
+                    <p class="text-lg text-muted-foreground mb-2">नवग्रहनव एआर</p>
+                    <p class="text-base text-muted-foreground px-4 leading-relaxed">Your Digital Pilgrimage Companion for Ujjain's Sacred Journey</p>
+                </div>
+                
+                <!-- Authentication Options -->
+                <div class="space-y-4">
+                    <button class="w-full bg-card text-card-foreground py-4 rounded-lg border border-border flex items-center justify-center space-x-3 temple-shadow">
+                        <i class="fab fa-google text-xl text-red-500"></i>
+                        <span class="font-medium">Continue with Google</span>
+                    </button>
+                    
+                    <div class="flex items-center space-x-4">
+                        <div class="flex-1 h-px bg-border"></div>
+                        <span class="text-sm text-muted-foreground">or</span>
+                        <div class="flex-1 h-px bg-border"></div>
+                    </div>
+                    
+                    <button class="w-full bg-primary text-primary-foreground py-4 rounded-lg font-medium temple-shadow">
+                        <span data-mock="true" data-event="click:handleGuestLogin">Continue as Guest</span>
+                    </button>
+                    
+                    <p class="text-xs text-muted-foreground text-center px-4 leading-relaxed">
+                        By continuing, you agree to our Terms of Service and Privacy Policy
+                    </p>
+                </div>
+            </div>
+        </div>
+        <!-- @END_COMPONENT: AuthScreen -->
+        
+        <!-- @COMPONENT: MainDashboard [primary app interface] -->
+        <div id="mainDashboard" class="min-h-screen bg-background hidden">
+            <!-- Header -->
+            <header class="bg-card border-b border-border px-4 py-3 sticky top-0 z-50">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-10 h-10 bg-primary rounded-full flex items-center justify-center">
+                            <i class="fas fa-gopuram text-primary-foreground"></i>
+                        </div>
+                        <div>
+                            <h2 class="font-semibold text-foreground">Welcome, <span data-bind="user.name" data-mock="true">Devotee</span></h2>
+                            <p class="text-sm text-muted-foreground">Ujjain, Madhya Pradesh</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-center space-x-2">
+                        <button class="p-2 rounded-full bg-muted">
+                            <i class="fas fa-bell text-muted-foreground"></i>
+                        </button>
+                        <button class="p-2 rounded-full bg-muted">
+                            <i class="fas fa-cog text-muted-foreground"></i>
+                        </button>
+                    </div>
+                </div>
+            </header>
+            
+            <!-- Main Content -->
+            <main class="pb-20">
+                <!-- Quick Actions -->
+                <section class="p-4">
+                    <div class="grid grid-cols-2 gap-3">
+                        <button class="bg-primary text-primary-foreground p-4 rounded-xl flex items-center space-x-3 temple-shadow">
+                            <i class="fas fa-map-marked-alt text-xl"></i>
+                            <div class="text-left">
+                                <div class="font-semibold">Navigate</div>
+                                <div class="text-sm opacity-90">Find Temples</div>
+                            </div>
+                        </button>
+                        
+                        <button class="bg-secondary text-secondary-foreground p-4 rounded-xl flex items-center space-x-3 temple-shadow">
+                            <i class="fas fa-eye text-xl"></i>
+                            <div class="text-left">
+                                <div class="font-semibold">AR View</div>
+                                <div class="text-sm opacity-90">Explore in AR</div>
+                            </div>
+                        </button>
+                        
+                        <button class="bg-accent text-accent-foreground p-4 rounded-xl flex items-center space-x-3 temple-shadow">
+                            <i class="fas fa-book-open text-xl"></i>
+                            <div class="text-left">
+                                <div class="font-semibold">Stories</div>
+                                <div class="text-sm opacity-90">Learn History</div>
+                            </div>
+                        </button>
+                        
+                        <button class="bg-card text-card-foreground border border-border p-4 rounded-xl flex items-center space-x-3 temple-shadow">
+                            <i class="fas fa-calendar-alt text-xl text-primary"></i>
+                            <div class="text-left">
+                                <div class="font-semibold">Events</div>
+                                <div class="text-sm text-muted-foreground">Festivals & Rituals</div>
+                            </div>
+                        </button>
+                    </div>
+                </section>
+                
+                <!-- Current Weather & Crowd Info -->
+                <section class="px-4 mb-6">
+                    <div class="bg-gradient-to-r from-primary/10 to-secondary/10 rounded-xl p-4 border border-border">
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="font-semibold text-foreground">Live Temple Conditions</h3>
+                            <span class="text-sm text-muted-foreground">Updated 2min ago</span>
+                        </div>
+                        
+                        <div class="grid grid-cols-3 gap-4">
+                            <div class="text-center">
+                                <i class="fas fa-sun text-2xl text-yellow-500 mb-1"></i>
+                                <div class="text-sm font-medium">32°C</div>
+                                <div class="text-xs text-muted-foreground">Clear</div>
+                            </div>
+                            
+                            <div class="text-center">
+                                <i class="fas fa-users text-2xl text-primary mb-1"></i>
+                                <div class="text-sm font-medium">Moderate</div>
+                                <div class="text-xs text-muted-foreground">Crowds</div>
+                            </div>
+                            
+                            <div class="text-center">
+                                <i class="fas fa-clock text-2xl text-accent mb-1"></i>
+                                <div class="text-sm font-medium">15min</div>
+                                <div class="text-xs text-muted-foreground">Avg Wait</div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- Nearby Temples -->
+                <section class="px-4 mb-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-lg font-semibold text-foreground">Nearby Sacred Places</h3>
+                        <button class="text-primary text-sm font-medium">View All</button>
+                    </div>
+                    
+                    <div class="space-y-3">
+                        <!-- @MAP: nearbyTemples.map(temple => ( -->
+                        <div class="bg-card rounded-xl border border-border temple-shadow overflow-hidden">
+                            <div class="flex">
+                                <!-- A magnificent Hindu temple with golden spires and intricate carvings -->
+                                <img src="https://pixabay.com/get/g6520778c73cd0e3b8c542e024d8ed3f2321554d3d983e342d88e619b49d491799e5715088d6cb06794acbd62f04352d765bdcf12e0b31df4c7e22745dd7d6a3c_1280.jpg" alt="Mahakaleshwar Temple" class="w-24 h-24 object-cover" />
+                                
+                                <div class="flex-1 p-4">
+                                    <div class="flex items-start justify-between mb-2">
+                                        <div>
+                                            <h4 class="font-semibold text-foreground" data-bind="temple.name" data-mock="true">Mahakaleshwar Jyotirlinga</h4>
+                                            <p class="text-sm text-muted-foreground">महाकालेश्वर ज्योतिर्लिंग</p>
+                                        </div>
+                                        <div class="flex items-center space-x-1">
+                                            <i class="fas fa-star text-yellow-500 text-xs"></i>
+                                            <span class="text-sm font-medium">4.8</span>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="flex items-center space-x-4 text-xs text-muted-foreground mb-2">
+                                        <div class="flex items-center space-x-1">
+                                            <i class="fas fa-walking"></i>
+                                            <span>12 min walk</span>
+                                        </div>
+                                        <div class="flex items-center space-x-1">
+                                            <i class="fas fa-users"></i>
+                                            <span>High crowd</span>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="flex items-center space-x-2">
+                                        <button class="bg-primary text-primary-foreground px-3 py-1 rounded-lg text-xs font-medium">
+                                            Navigate
+                                        </button>
+                                        <button class="bg-muted text-muted-foreground px-3 py-1 rounded-lg text-xs font-medium">
+                                            AR View
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-card rounded-xl border border-border temple-shadow overflow-hidden">
+                            <div class="flex">
+                                <!-- A serene temple complex with multiple shrines and devotees -->
+                                <img src="https://pixabay.com/get/gd194dd048917e01772175306fcc00f824d7acbfceef3d23942042ff65d654029556b9b7ca385de3616511d0353aee0cccf068386a5926af9f93c7cb48c2a60cd_1280.jpg" alt="Harsiddhi Temple" class="w-24 h-24 object-cover" />
+                                
+                                <div class="flex-1 p-4">
+                                    <div class="flex items-start justify-between mb-2">
+                                        <div>
+                                            <h4 class="font-semibold text-foreground" data-bind="temple.name" data-mock="true">Harsiddhi Temple</h4>
+                                            <p class="text-sm text-muted-foreground">हरसिद्धि मंदिर</p>
+                                        </div>
+                                        <div class="flex items-center space-x-1">
+                                            <i class="fas fa-star text-yellow-500 text-xs"></i>
+                                            <span class="text-sm font-medium">4.6</span>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="flex items-center space-x-4 text-xs text-muted-foreground mb-2">
+                                        <div class="flex items-center space-x-1">
+                                            <i class="fas fa-walking"></i>
+                                            <span>8 min walk</span>
+                                        </div>
+                                        <div class="flex items-center space-x-1">
+                                            <i class="fas fa-users"></i>
+                                            <span>Low crowd</span>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="flex items-center space-x-2">
+                                        <button class="bg-primary text-primary-foreground px-3 py-1 rounded-lg text-xs font-medium">
+                                            Navigate
+                                        </button>
+                                        <button class="bg-muted text-muted-foreground px-3 py-1 rounded-lg text-xs font-medium">
+                                            AR View
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- @END_MAP )) -->
+                    </div>
+                </section>
+                
+                <!-- Upcoming Events -->
+                <section class="px-4 mb-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-lg font-semibold text-foreground">Upcoming Events</h3>
+                        <button class="text-primary text-sm font-medium">View All</button>
+                    </div>
+                    
+                    <div class="space-y-3">
+                        <!-- @MAP: upcomingEvents.map(event => ( -->
+                        <div class="bg-card rounded-xl border border-border temple-shadow p-4">
+                            <div class="flex items-center space-x-3">
+                                <div class="bg-primary/10 p-3 rounded-lg">
+                                    <i class="fas fa-om text-primary text-xl"></i>
+                                </div>
+                                
+                                <div class="flex-1">
+                                    <h4 class="font-semibold text-foreground" data-bind="event.name" data-mock="true">Mahashivratri Celebration</h4>
+                                    <p class="text-sm text-muted-foreground mb-1">महाशिवरात्रि उत्सव</p>
+                                    <div class="flex items-center space-x-4 text-xs text-muted-foreground">
+                                        <div class="flex items-center space-x-1">
+                                            <i class="fas fa-calendar"></i>
+                                            <span>March 8, 2024</span>
+                                        </div>
+                                        <div class="flex items-center space-x-1">
+                                            <i class="fas fa-clock"></i>
+                                            <span>6:00 AM - 10:00 PM</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <button class="bg-primary text-primary-foreground px-3 py-1 rounded-lg text-xs font-medium">
+                                    Remind Me
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-card rounded-xl border border-border temple-shadow p-4">
+                            <div class="flex items-center space-x-3">
+                                <div class="bg-secondary/10 p-3 rounded-lg">
+                                    <i class="fas fa-music text-secondary text-xl"></i>
+                                </div>
+                                
+                                <div class="flex-1">
+                                    <h4 class="font-semibold text-foreground" data-bind="event.name" data-mock="true">Evening Aarti</h4>
+                                    <p class="text-sm text-muted-foreground mb-1">संध्या आरती</p>
+                                    <div class="flex items-center space-x-4 text-xs text-muted-foreground">
+                                        <div class="flex items-center space-x-1">
+                                            <i class="fas fa-calendar"></i>
+                                            <span>Today</span>
+                                        </div>
+                                        <div class="flex items-center space-x-1">
+                                            <i class="fas fa-clock"></i>
+                                            <span>6:30 PM</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <button class="bg-accent text-accent-foreground px-3 py-1 rounded-lg text-xs font-medium">
+                                    Join Live
+                                </button>
+                            </div>
+                        </div>
+                        <!-- @END_MAP )) -->
+                    </div>
+                </section>
+                
+                <!-- Spiritual Content -->
+                <section class="px-4 mb-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-lg font-semibold text-foreground">Daily Devotion</h3>
+                        <button class="text-primary text-sm font-medium">More</button>
+                    </div>
+                    
+                    <div class="bg-gradient-to-r from-primary/5 to-secondary/5 rounded-xl border border-border p-4">
+                        <div class="flex items-center space-x-3 mb-3">
+                            <div class="bg-primary/20 p-2 rounded-lg">
+                                <i class="fas fa-book-reader text-primary"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-foreground">Today's Mantra</h4>
+                                <p class="text-sm text-muted-foreground">Shiva Mantra</p>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-card rounded-lg p-3 mb-3">
+                            <p class="text-center text-lg font-devanagari text-foreground mb-2">
+                                ॐ नमः शिवाय
+                            </p>
+                            <p class="text-center text-sm text-muted-foreground">
+                                Om Namah Shivaya
+                            </p>
+                        </div>
+                        
+                        <div class="flex items-center justify-center space-x-4">
+                            <button class="flex items-center space-x-2 bg-primary text-primary-foreground px-4 py-2 rounded-lg">
+                                <i class="fas fa-play text-sm"></i>
+                                <span class="text-sm">Play Audio</span>
+                            </button>
+                            <button class="flex items-center space-x-2 bg-muted text-muted-foreground px-4 py-2 rounded-lg">
+                                <i class="fas fa-share text-sm"></i>
+                                <span class="text-sm">Share</span>
+                            </button>
+                        </div>
+                    </div>
+                </section>
+            </main>
+            
+            <!-- Bottom Navigation -->
+            <nav class="fixed bottom-0 left-1/2 transform -translate-x-1/2 bg-card border-t border-border w-full max-w-[390px] z-50">
+                <div class="flex items-center justify-around py-2">
+                    <button class="flex flex-col items-center space-y-1 p-2 rounded-lg bg-primary/10">
+                        <i class="fas fa-home text-primary"></i>
+                        <span class="text-xs text-primary font-medium">Home</span>
+                    </button>
+                    
+                    <button class="flex flex-col items-center space-y-1 p-2 rounded-lg">
+                        <i class="fas fa-map-marked-alt text-muted-foreground"></i>
+                        <span class="text-xs text-muted-foreground">Map</span>
+                    </button>
+                    
+                    <button class="flex flex-col items-center space-y-1 p-2 rounded-lg">
+                        <i class="fas fa-eye text-muted-foreground"></i>
+                        <span class="text-xs text-muted-foreground">AR</span>
+                    </button>
+                    
+                    <button class="flex flex-col items-center space-y-1 p-2 rounded-lg">
+                        <i class="fas fa-calendar-alt text-muted-foreground"></i>
+                        <span class="text-xs text-muted-foreground">Events</span>
+                    </button>
+                    
+                    <button class="flex flex-col items-center space-y-1 p-2 rounded-lg">
+                        <i class="fas fa-user text-muted-foreground"></i>
+                        <span class="text-xs text-muted-foreground">Profile</span>
+                    </button>
+                </div>
+            </nav>
+        </div>
+        <!-- @END_COMPONENT: MainDashboard -->
+        
+        <!-- @COMPONENT: MapView [navigation interface] -->
+        <div id="mapView" class="min-h-screen bg-background hidden">
+            <!-- Map Header -->
+            <header class="bg-card border-b border-border px-4 py-3 flex items-center justify-between">
+                <button class="flex items-center space-x-2 text-muted-foreground">
+                    <i class="fas fa-arrow-left"></i>
+                    <span class="font-medium">Back</span>
+                </button>
+                
+                <div class="flex items-center space-x-2">
+                    <button class="p-2 bg-primary/10 rounded-full">
+                        <i class="fas fa-eye text-primary"></i>
+                    </button>
+                    <button class="p-2 bg-muted rounded-full">
+                        <i class="fas fa-search text-muted-foreground"></i>
+                    </button>
+                </div>
+            </header>
+            
+            <!-- Map Container -->
+            <div class="relative h-96 bg-muted">
+                <!-- Placeholder for Google Maps integration -->
+                <div class="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-primary/20 to-secondary/20">
+                    <div class="text-center">
+                        <i class="fas fa-map-marked-alt text-4xl text-primary mb-2"></i>
+                        <p class="text-muted-foreground">Interactive Map Loading...</p>
+                        <p class="text-xs text-muted-foreground mt-1">Google Maps Integration</p>
+                    </div>
+                </div>
+                
+                <!-- AR Toggle Button -->
+                <button class="absolute top-4 right-4 bg-primary text-primary-foreground px-4 py-2 rounded-full temple-shadow flex items-center space-x-2">
+                    <i class="fas fa-eye"></i>
+                    <span class="text-sm font-medium">AR Mode</span>
+                </button>
+                
+                <!-- Navigation Info -->
+                <div class="absolute bottom-4 left-4 right-4 bg-card rounded-xl border border-border p-4 temple-shadow">
+                    <div class="flex items-center justify-between mb-3">
+                        <div>
+                            <h3 class="font-semibold text-foreground">To Mahakaleshwar Temple</h3>
+                            <p class="text-sm text-muted-foreground">महाकालेश्वर मंदिर</p>
+                        </div>
+                        <div class="text-right">
+                            <div class="text-lg font-bold text-primary">12 min</div>
+                            <div class="text-xs text-muted-foreground">Walking</div>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-center space-x-4 text-sm text-muted-foreground mb-3">
+                        <div class="flex items-center space-x-1">
+                            <i class="fas fa-route"></i>
+                            <span>850 m</span>
+                        </div>
+                        <div class="flex items-center space-x-1">
+                            <i class="fas fa-users"></i>
+                            <span>Moderate crowds</span>
+                        </div>
+                        <div class="flex items-center space-x-1">
+                            <i class="fas fa-thermometer-half"></i>
+                            <span>32°C</span>
+                        </div>
+                    </div>
+                    
+                    <button class="w-full bg-primary text-primary-foreground py-3 rounded-lg font-medium">
+                        Start Navigation
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Nearby Places -->
+            <section class="p-4">
+                <h3 class="text-lg font-semibold text-foreground mb-4">Nearby Facilities</h3>
+                
+                <div class="grid grid-cols-2 gap-3">
+                    <div class="bg-card border border-border rounded-xl p-4 text-center">
+                        <i class="fas fa-restroom text-2xl text-primary mb-2"></i>
+                        <div class="font-medium text-foreground">Restrooms</div>
+                        <div class="text-xs text-muted-foreground">2 min walk</div>
+                    </div>
+                    
+                    <div class="bg-card border border-border rounded-xl p-4 text-center">
+                        <i class="fas fa-utensils text-2xl text-secondary mb-2"></i>
+                        <div class="font-medium text-foreground">Food Court</div>
+                        <div class="text-xs text-muted-foreground">5 min walk</div>
+                    </div>
+                    
+                    <div class="bg-card border border-border rounded-xl p-4 text-center">
+                        <i class="fas fa-first-aid text-2xl text-accent mb-2"></i>
+                        <div class="font-medium text-foreground">First Aid</div>
+                        <div class="text-xs text-muted-foreground">3 min walk</div>
+                    </div>
+                    
+                    <div class="bg-card border border-border rounded-xl p-4 text-center">
+                        <i class="fas fa-parking text-2xl text-muted-foreground mb-2"></i>
+                        <div class="font-medium text-foreground">Parking</div>
+                        <div class="text-xs text-muted-foreground">10 min walk</div>
+                    </div>
+                </div>
+            </section>
+        </div>
+        <!-- @END_COMPONENT: MapView -->
+        
+        <!-- @COMPONENT: ARView [augmented reality interface] -->
+        <div id="arView" class="min-h-screen bg-black hidden relative">
+            <!-- AR Camera View Placeholder -->
+            <div class="absolute inset-0">
+                <!-- Simulated camera background -->
+                <!-- A street view leading to a temple with pilgrims walking -->
+                <img src="https://images.unsplash.com/photo-1566404791232-af9fe0ae8f8b?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=390&h=844" alt="Street view with temple path" class="w-full h-full object-cover" />
+                
+                <!-- AR Overlays -->
+                <div class="absolute inset-0">
+                    <!-- Direction Arrow -->
+                    <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2">
+                        <div class="bg-primary/80 text-primary-foreground px-4 py-2 rounded-full flex items-center space-x-2 backdrop-blur-sm">
+                            <i class="fas fa-arrow-up text-xl"></i>
+                            <span class="font-medium">850m to Mahakaleshwar</span>
+                        </div>
+                    </div>
+                    
+                    <!-- POI Markers -->
+                    <div class="absolute top-1/4 right-1/4 ar-overlay p-2 rounded-lg">
+                        <div class="text-center">
+                            <i class="fas fa-restroom text-xl text-primary mb-1"></i>
+                            <div class="text-xs font-medium">Restroom</div>
+                            <div class="text-xs text-muted-foreground">200m</div>
+                        </div>
+                    </div>
+                    
+                    <div class="absolute bottom-1/3 left-1/4 ar-overlay p-2 rounded-lg">
+                        <div class="text-center">
+                            <i class="fas fa-utensils text-xl text-secondary mb-1"></i>
+                            <div class="text-xs font-medium">Food Stall</div>
+                            <div class="text-xs text-muted-foreground">150m</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- AR Controls -->
+            <div class="absolute top-0 left-0 right-0 p-4 z-50">
+                <div class="flex items-center justify-between">
+                    <button class="ar-overlay p-3 rounded-full">
+                        <i class="fas fa-times text-foreground"></i>
+                    </button>
+                    
+                    <div class="ar-overlay px-4 py-2 rounded-full">
+                        <span class="text-sm font-medium text-foreground">AR Navigation</span>
+                    </div>
+                    
+                    <button class="ar-overlay p-3 rounded-full">
+                        <i class="fas fa-cog text-foreground"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="absolute bottom-0 left-0 right-0 p-4 z-50">
+                <div class="ar-overlay rounded-xl p-4 mb-4">
+                    <div class="flex items-center justify-between mb-2">
+                        <h3 class="font-semibold text-foreground">Mahakaleshwar Temple</h3>
+                        <div class="bg-primary text-primary-foreground px-2 py-1 rounded text-xs">850m</div>
+                    </div>
+                    
+                    <p class="text-sm text-muted-foreground mb-3">Continue straight for 200m, then turn right at the main entrance.</p>
+                    
+                    <div class="flex items-center space-x-3">
+                        <button class="flex-1 bg-primary text-primary-foreground py-2 rounded-lg font-medium">
+                            Continue AR Guide
+                        </button>
+                        <button class="bg-muted text-muted-foreground p-2 rounded-lg">
+                            <i class="fas fa-map"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- @END_COMPONENT: ARView -->
+        
+        <!-- @COMPONENT: StoryView [historical content interface] -->
+        <div id="storyView" class="min-h-screen bg-background hidden">
+            <!-- Story Header -->
+            <header class="relative h-48 overflow-hidden">
+                <!-- A detailed carving of Hindu deities on an ancient temple wall -->
+                <img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=390&h=192" alt="Ancient temple carvings" class="w-full h-full object-cover" />
+                <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                
+                <button class="absolute top-4 left-4 bg-black/30 backdrop-blur-sm text-white p-2 rounded-full">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                
+                <div class="absolute bottom-4 left-4 right-4 text-white">
+                    <h1 class="text-xl font-bold mb-1">Legend of Mahakaleshwar</h1>
+                    <p class="text-sm opacity-90">महाकालेश्वर की कथा</p>
+                </div>
+            </header>
+            
+            <!-- Story Content -->
+            <div class="p-4">
+                <!-- Audio Player -->
+                <div class="bg-card border border-border rounded-xl p-4 mb-6">
+                    <div class="flex items-center space-x-3 mb-3">
+                        <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center">
+                            <i class="fas fa-headphones text-primary"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-semibold text-foreground">Audio Narration</h3>
+                            <p class="text-sm text-muted-foreground">Available in Hindi, English, Marathi</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-center space-x-4">
+                        <button class="bg-primary text-primary-foreground p-3 rounded-full">
+                            <i class="fas fa-play"></i>
+                        </button>
+                        
+                        <div class="flex-1">
+                            <div class="bg-muted h-2 rounded-full">
+                                <div class="bg-primary h-2 rounded-full w-1/3"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="text-sm text-muted-foreground">3:24 / 10:15</div>
+                    </div>
+                    
+                    <div class="flex items-center space-x-4 mt-3">
+                        <button class="text-sm text-muted-foreground">Hindi</button>
+                        <button class="text-sm text-primary font-medium">English</button>
+                        <button class="text-sm text-muted-foreground">मराठी</button>
+                    </div>
+                </div>
+                
+                <!-- Story Timeline -->
+                <div class="space-y-6">
+                    <div class="flex space-x-4">
+                        <div class="flex flex-col items-center">
+                            <div class="w-3 h-3 bg-primary rounded-full"></div>
+                            <div class="w-px h-20 bg-border"></div>
+                        </div>
+                        <div class="flex-1 -mt-1">
+                            <h3 class="font-semibold text-foreground mb-2">Ancient Origins</h3>
+                            <p class="text-sm text-muted-foreground leading-relaxed">
+                                The Mahakaleshwar Temple dates back to ancient times and is mentioned in various Puranas. It is believed to be one of the twelve Jyotirlingas, where Lord Shiva manifested as a column of light.
+                            </p>
+                            <p class="text-sm text-muted-foreground mt-2 font-devanagari">
+                                महाकालेश्वर मंदिर प्राचीन काल से अस्तित्व में है और विभिन्न पुराणों में इसका उल्लेख मिलता है।
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex space-x-4">
+                        <div class="flex flex-col items-center">
+                            <div class="w-3 h-3 bg-secondary rounded-full"></div>
+                            <div class="w-px h-20 bg-border"></div>
+                        </div>
+                        <div class="flex-1 -mt-1">
+                            <h3 class="font-semibold text-foreground mb-2">The Bhasma Aarti</h3>
+                            <p class="text-sm text-muted-foreground leading-relaxed">
+                                The unique Bhasma Aarti is performed daily at dawn, where the deity is adorned with sacred ash from cremated bodies, making it the only temple where such a ritual is conducted.
+                            </p>
+                            <button class="text-primary text-sm font-medium mt-2">Watch AR Recreation</button>
+                        </div>
+                    </div>
+                    
+                    <div class="flex space-x-4">
+                        <div class="flex flex-col items-center">
+                            <div class="w-3 h-3 bg-accent rounded-full"></div>
+                        </div>
+                        <div class="flex-1 -mt-1">
+                            <h3 class="font-semibold text-foreground mb-2">Modern Significance</h3>
+                            <p class="text-sm text-muted-foreground leading-relaxed">
+                                Today, millions of devotees visit the temple annually, especially during Sawan month and Mahashivratri. The temple complex has been renovated while maintaining its spiritual essence.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Related Stories -->
+                <section class="mt-8">
+                    <h3 class="text-lg font-semibold text-foreground mb-4">Related Stories</h3>
+                    
+                    <div class="space-y-3">
+                        <div class="bg-card border border-border rounded-xl p-4 flex items-center space-x-3">
+                            <div class="w-16 h-16 bg-primary/10 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-book-open text-primary text-xl"></i>
+                            </div>
+                            <div class="flex-1">
+                                <h4 class="font-semibold text-foreground">The Twelve Jyotirlingas</h4>
+                                <p class="text-sm text-muted-foreground">Learn about all twelve sacred shrines</p>
+                            </div>
+                            <i class="fas fa-chevron-right text-muted-foreground"></i>
+                        </div>
+                        
+                        <div class="bg-card border border-border rounded-xl p-4 flex items-center space-x-3">
+                            <div class="w-16 h-16 bg-secondary/10 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-mountain text-secondary text-xl"></i>
+                            </div>
+                            <div class="flex-1">
+                                <h4 class="font-semibold text-foreground">Ujjain's Sacred Geography</h4>
+                                <p class="text-sm text-muted-foreground">The spiritual significance of this holy city</p>
+                            </div>
+                            <i class="fas fa-chevron-right text-muted-foreground"></i>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+        <!-- @END_COMPONENT: StoryView -->
+        
+        <!-- @COMPONENT: UserProfile [profile and settings interface] -->
+        <div id="profileView" class="min-h-screen bg-background hidden">
+            <!-- Profile Header -->
+            <header class="bg-gradient-to-r from-primary to-secondary p-6 text-primary-foreground">
+                <div class="flex items-center space-x-4">
+                    <div class="w-16 h-16 bg-white/20 rounded-full flex items-center justify-center">
+                        <i class="fas fa-user text-2xl"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-xl font-bold" data-bind="user.name" data-mock="true">Devoted Pilgrim</h2>
+                        <p class="opacity-90">भक्त यात्री</p>
+                        <p class="text-sm opacity-75">Member since March 2024</p>
+                    </div>
+                </div>
+            </header>
+            
+            <!-- Stats Cards -->
+            <section class="p-4 -mt-6">
+                <div class="grid grid-cols-3 gap-3">
+                    <div class="bg-card border border-border rounded-xl p-4 text-center temple-shadow">
+                        <div class="text-2xl font-bold text-primary">12</div>
+                        <div class="text-xs text-muted-foreground">Temples Visited</div>
+                    </div>
+                    <div class="bg-card border border-border rounded-xl p-4 text-center temple-shadow">
+                        <div class="text-2xl font-bold text-secondary">8</div>
+                        <div class="text-xs text-muted-foreground">Events Attended</div>
+                    </div>
+                    <div class="bg-card border border-border rounded-xl p-4 text-center temple-shadow">
+                        <div class="text-2xl font-bold text-accent">24</div>
+                        <div class="text-xs text-muted-foreground">Stories Read</div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Profile Options -->
+            <section class="p-4">
+                <div class="space-y-3">
+                    <div class="bg-card border border-border rounded-xl overflow-hidden">
+                        <button class="w-full p-4 flex items-center justify-between hover:bg-muted/30 transition-colors">
+                            <div class="flex items-center space-x-3">
+                                <i class="fas fa-heart text-primary"></i>
+                                <span class="font-medium text-foreground">Favorite Temples</span>
+                            </div>
+                            <i class="fas fa-chevron-right text-muted-foreground"></i>
+                        </button>
+                        
+                        <button class="w-full p-4 flex items-center justify-between hover:bg-muted/30 transition-colors border-t border-border">
+                            <div class="flex items-center space-x-3">
+                                <i class="fas fa-route text-secondary"></i>
+                                <span class="font-medium text-foreground">Saved Routes</span>
+                            </div>
+                            <i class="fas fa-chevron-right text-muted-foreground"></i>
+                        </button>
+                        
+                        <button class="w-full p-4 flex items-center justify-between hover:bg-muted/30 transition-colors border-t border-border">
+                            <div class="flex items-center space-x-3">
+                                <i class="fas fa-calendar-check text-accent"></i>
+                                <span class="font-medium text-foreground">Event History</span>
+                            </div>
+                            <i class="fas fa-chevron-right text-muted-foreground"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="bg-card border border-border rounded-xl overflow-hidden">
+                        <button class="w-full p-4 flex items-center justify-between hover:bg-muted/30 transition-colors">
+                            <div class="flex items-center space-x-3">
+                                <i class="fas fa-language text-primary"></i>
+                                <span class="font-medium text-foreground">Language Settings</span>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <span class="text-sm text-muted-foreground">English</span>
+                                <i class="fas fa-chevron-right text-muted-foreground"></i>
+                            </div>
+                        </button>
+                        
+                        <button class="w-full p-4 flex items-center justify-between hover:bg-muted/30 transition-colors border-t border-border">
+                            <div class="flex items-center space-x-3">
+                                <i class="fas fa-eye text-secondary"></i>
+                                <span class="font-medium text-foreground">AR Preferences</span>
+                            </div>
+                            <i class="fas fa-chevron-right text-muted-foreground"></i>
+                        </button>
+                        
+                        <button class="w-full p-4 flex items-center justify-between hover:bg-muted/30 transition-colors border-t border-border">
+                            <div class="flex items-center space-x-3">
+                                <i class="fas fa-bell text-accent"></i>
+                                <span class="font-medium text-foreground">Notifications</span>
+                            </div>
+                            <i class="fas fa-chevron-right text-muted-foreground"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="bg-card border border-border rounded-xl overflow-hidden">
+                        <button class="w-full p-4 flex items-center justify-between hover:bg-muted/30 transition-colors">
+                            <div class="flex items-center space-x-3">
+                                <i class="fas fa-shield-alt text-primary"></i>
+                                <span class="font-medium text-foreground">Privacy & Security</span>
+                            </div>
+                            <i class="fas fa-chevron-right text-muted-foreground"></i>
+                        </button>
+                        
+                        <button class="w-full p-4 flex items-center justify-between hover:bg-muted/30 transition-colors border-t border-border">
+                            <div class="flex items-center space-x-3">
+                                <i class="fas fa-question-circle text-secondary"></i>
+                                <span class="font-medium text-foreground">Help & Support</span>
+                            </div>
+                            <i class="fas fa-chevron-right text-muted-foreground"></i>
+                        </button>
+                        
+                        <button class="w-full p-4 flex items-center justify-between hover:bg-muted/30 transition-colors border-t border-border">
+                            <div class="flex items-center space-x-3">
+                                <i class="fas fa-info-circle text-accent"></i>
+                                <span class="font-medium text-foreground">About App</span>
+                            </div>
+                            <i class="fas fa-chevron-right text-muted-foreground"></i>
+                        </button>
+                    </div>
+                    
+                    <button class="w-full bg-accent/10 text-accent p-4 rounded-xl font-medium border border-accent/20">
+                        Sign Out
+                    </button>
+                </div>
+            </section>
+        </div>
+        <!-- @END_COMPONENT: UserProfile -->
+    </div>
+    
+    <script>
+        // Simple view switching for demo purposes
+        (function() {
+            // TODO: Implement proper React state management and routing
+            const views = ['authScreen', 'mainDashboard', 'mapView', 'arView', 'storyView', 'profileView'];
+            let currentView = 'authScreen';
+            
+            function showView(viewId) {
+                views.forEach(view => {
+                    const element = document.getElementById(view);
+                    if (element) {
+                        element.classList.toggle('hidden', view !== viewId);
+                    }
+                });
+                currentView = viewId;
+            }
+            
+            // Auto-transition to main dashboard after 3 seconds for demo
+            setTimeout(() => {
+                showView('mainDashboard');
+            }, 3000);
+            
+            // Add click handlers for navigation (demo only)
+            document.addEventListener('click', function(e) {
+                const target = e.target.closest('button');
+                if (!target) return;
+                
+                // TODO: Implement proper navigation and state management
+                const text = target.textContent.toLowerCase();
+                if (text.includes('navigate') || text.includes('map')) {
+                    showView('mapView');
+                } else if (text.includes('ar') || text.includes('eye')) {
+                    showView('arView');
+                } else if (text.includes('stories') || text.includes('book')) {
+                    showView('storyView');
+                } else if (text.includes('profile') || text.includes('user')) {
+                    showView('profileView');
+                } else if (text.includes('home') && currentView !== 'authScreen') {
+                    showView('mainDashboard');
+                } else if (text.includes('back') || target.querySelector('.fa-arrow-left')) {
+                    showView('mainDashboard');
+                }
+            });
+        })();
+    </script>
+</body>
+</html>
