@@ -33,7 +33,7 @@ export default function TempleCard({ temple }: TempleCardProps) {
         <div className="flex-1 p-4">
           <div className="flex items-start justify-between mb-2">
             <div>
-              <h4 className="font-semibold text-foreground" data-testid={`text-temple-name-${temple.id}`}>
+            <h4 className="font-semibold text-foreground" data-testid={`text-temple-name-${temple.id}`}>
                 {temple.name}
               </h4>
               {temple.nameHindi && (
