@@ -1,5 +1,4 @@
 import { useQuery } from "@tanstack/react-query";
-import { useAuth } from "@/hooks/useAuth";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -10,7 +9,6 @@ import { Link } from "wouter";
 import { Bell, Settings, MapPin, Eye, BookOpen, Calendar } from "lucide-react";
 
 export default function Home() {
-  const { user } = useAuth();
 
   const { data: temples, isLoading: templesLoading } = useQuery({
     queryKey: ["/api/temples"],
@@ -19,8 +17,6 @@ export default function Home() {
   const { data: upcomingEvents, isLoading: eventsLoading } = useQuery({
     queryKey: ["/api/events/upcoming"],
   });
-
-  if (!user) return <div>Loading...</div>;
 
   return (
     <div className="min-h-screen bg-background pb-20">
@@ -35,7 +31,7 @@ export default function Home() {
             </div>
             <div>
               <h2 className="font-semibold text-foreground">
-                Welcome, {user.firstName || "Devotee"}
+                Welcome, Devotee
               </h2>
               <p className="text-sm text-muted-foreground">Ujjain, Madhya Pradesh</p>
             </div>
@@ -147,9 +143,9 @@ export default function Home() {
                 <Skeleton className="h-24 w-full rounded-xl" />
               </>
             ) : (
-              temples?.slice(0, 2).map((temple: any) => (
+              (temples as any[])?.slice(0, 2).map((temple: any) => (
                 <TempleCard key={temple.id} temple={temple} />
-              ))
+              )) || []
             )}
           </div>
         </section>
@@ -172,9 +168,9 @@ export default function Home() {
                 <Skeleton className="h-20 w-full rounded-xl" />
               </>
             ) : (
-              upcomingEvents?.slice(0, 2).map((event: any) => (
+              (upcomingEvents as any[])?.slice(0, 2).map((event: any) => (
                 <EventCard key={event.id} event={event} showRegister={false} />
-              ))
+              )) || []
             )}
           </div>
         </section>

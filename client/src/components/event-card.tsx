@@ -1,10 +1,6 @@
 import { useState } from "react";
-import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { useToast } from "@/hooks/use-toast";
-import { isUnauthorizedError } from "@/lib/authUtils";
-import { apiRequest } from "@/lib/queryClient";
 import { Calendar, Clock, Users } from "lucide-react";
 
 interface EventCardProps {
@@ -26,49 +22,10 @@ interface EventCardProps {
 
 export default function EventCard({ event, showRegister = false, isLive = false }: EventCardProps) {
   const [isRegistered, setIsRegistered] = useState(false);
-  const { toast } = useToast();
-  const queryClient = useQueryClient();
 
-  const registerMutation = useMutation({
-    mutationFn: async () => {
-      if (isRegistered) {
-        await apiRequest("DELETE", `/api/user/events/${event.id}/register`);
-      } else {
-        await apiRequest("POST", `/api/user/events/${event.id}/register`);
-      }
-    },
-    onSuccess: () => {
-      setIsRegistered(!isRegistered);
-      queryClient.invalidateQueries({ queryKey: ["/api/user/events"] });
-      queryClient.invalidateQueries({ queryKey: ["/api/events/upcoming"] });
-      
-      toast({
-        title: isRegistered ? "Unregistered" : "Registered",
-        description: isRegistered 
-          ? "You have been unregistered from this event." 
-          : "You have been registered for this event.",
-      });
-    },
-    onError: (error) => {
-      if (isUnauthorizedError(error as Error)) {
-        toast({
-          title: "Unauthorized",
-          description: "You are logged out. Logging in again...",
-          variant: "destructive",
-        });
-        setTimeout(() => {
-          window.location.href = "/api/login";
-        }, 500);
-        return;
-      }
-      
-      toast({
-        title: "Error",
-        description: "Failed to update registration. Please try again.",
-        variant: "destructive",
-      });
-    },
-  });
+  const handleRegister = () => {
+    setIsRegistered(!isRegistered);
+  };
 
   const formatDate = (dateString: string) => {
     const date = new Date(dateString);
@@ -148,15 +105,10 @@ export default function EventCard({ event, showRegister = false, isLive = false 
           <Button
             variant={isRegistered ? "outline" : "default"}
             size="sm"
-            onClick={() => registerMutation.mutate()}
-            disabled={registerMutation.isPending}
+            onClick={handleRegister}
             data-testid={`button-register-${event.id}`}
           >
-            {registerMutation.isPending 
-              ? "..." 
-              : isRegistered 
-                ? "Registered" 
-                : "Remind Me"}
+            {isRegistered ? "Registered" : "Remind Me"}
           </Button>
         )}
       </div>

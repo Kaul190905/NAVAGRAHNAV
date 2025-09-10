@@ -1,8 +1,5 @@
-import { useAuth } from "@/hooks/useAuth";
-import { useQuery } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { Skeleton } from "@/components/ui/skeleton";
 import BottomNav from "@/components/bottom-nav";
 import { 
   Heart, 
@@ -18,21 +15,6 @@ import {
 } from "lucide-react";
 
 export default function Profile() {
-  const { user } = useAuth();
-
-  const { data: favorites, isLoading: favoritesLoading } = useQuery({
-    queryKey: ["/api/user/favorites"],
-  });
-
-  const { data: visits, isLoading: visitsLoading } = useQuery({
-    queryKey: ["/api/user/visits"],
-  });
-
-  const { data: userEvents, isLoading: eventsLoading } = useQuery({
-    queryKey: ["/api/user/events"],
-  });
-
-  if (!user) return <div>Loading...</div>;
 
   return (
     <div className="min-h-screen bg-background pb-20">
@@ -40,21 +22,11 @@ export default function Profile() {
       <header className="spiritual-gradient p-6 text-primary-foreground">
         <div className="flex items-center space-x-4">
           <div className="w-16 h-16 bg-white/20 rounded-full flex items-center justify-center">
-            {user.profileImageUrl ? (
-              <img 
-                src={user.profileImageUrl} 
-                alt="Profile" 
-                className="w-16 h-16 rounded-full object-cover"
-              />
-            ) : (
-              <div className="text-2xl">👤</div>
-            )}
+            <div className="text-2xl">👤</div>
           </div>
           <div>
             <h2 className="text-xl font-bold">
-              {user.firstName && user.lastName 
-                ? `${user.firstName} ${user.lastName}` 
-                : user.firstName || "Devoted Pilgrim"}
+              Devoted Pilgrim
             </h2>
             <p className="opacity-90 font-devanagari">भक्त यात्री</p>
             <p className="text-sm opacity-75">Member since March 2024</p>
@@ -67,19 +39,19 @@ export default function Profile() {
         <div className="grid grid-cols-3 gap-3">
           <Card className="border border-border rounded-xl p-4 text-center temple-shadow">
             <div className="text-2xl font-bold text-primary" data-testid="text-temples-visited">
-              {visitsLoading ? <Skeleton className="h-6 w-8 mx-auto" /> : visits?.length || 0}
+              0
             </div>
             <div className="text-xs text-muted-foreground">Temples Visited</div>
           </Card>
           <Card className="border border-border rounded-xl p-4 text-center temple-shadow">
             <div className="text-2xl font-bold text-secondary" data-testid="text-events-attended">
-              {eventsLoading ? <Skeleton className="h-6 w-8 mx-auto" /> : userEvents?.length || 0}
+              0
             </div>
             <div className="text-xs text-muted-foreground">Events Attended</div>
           </Card>
           <Card className="border border-border rounded-xl p-4 text-center temple-shadow">
             <div className="text-2xl font-bold text-accent" data-testid="text-favorites-count">
-              {favoritesLoading ? <Skeleton className="h-6 w-8 mx-auto" /> : favorites?.length || 0}
+              0
             </div>
             <div className="text-xs text-muted-foreground">Favorites</div>
           </Card>
@@ -206,14 +178,6 @@ export default function Profile() {
             </Button>
           </Card>
           
-          <Button 
-            variant="outline" 
-            className="w-full bg-accent/10 text-accent border-accent/20"
-            onClick={() => window.location.href = '/api/logout'}
-            data-testid="button-sign-out"
-          >
-            Sign Out
-          </Button>
         </div>
       </section>
 
